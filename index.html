@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>HammyClean HD — Bagikan Media dengan Kualitas Asli</title>
+<style>
+:root{--bg:#0b1220;--panel:#142238;--line:#293b52;--text:#f4f7fb;--muted:#a9b8ca;--green:#20c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#18334b,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}.wrap{width:min(900px,calc(100% - 30px));margin:auto;padding:26px 0 42px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}.logo{background:linear-gradient(135deg,#28dc7b,#0c9250);color:#062414;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;font-size:24px}.pill{color:#7df0ae;border:1px solid #24784b;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:1px}.hero{text-align:center;max-width:650px;margin:0 auto 26px}.eyebrow{color:#78e6a4;font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(34px,7vw,56px);line-height:1.07;letter-spacing:-2px;margin:12px 0}h1 span{color:#67e99a}.hero p{color:var(--muted)}.card{background:linear-gradient(180deg,#142238,#101b2c);border:1px solid var(--line);border-radius:23px;padding:clamp(17px,4vw,28px);box-shadow:0 22px 70px #0004}.drop{display:block;border:1.5px dashed #49627d;background:#14243a;border-radius:17px;padding:30px 14px;text-align:center;cursor:pointer}.drop:hover{border-color:var(--green)}.drop .symbol{font-size:38px}.drop strong{display:block;font-size:18px}.drop small{display:block;color:var(--muted);margin-top:5px}input{display:none}.files{display:grid;gap:10px;margin-top:16px}.file{display:flex;align-items:center;gap:12px;background:#0e1929;border:1px solid #263950;border-radius:13px;padding:10px}.thumb{width:56px;height:56px;border-radius:9px;object-fit:cover;background:#263950;flex:none}.fileinfo{min-width:0;flex:1}.filename{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{font-size:11px;color:var(--muted)}button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;cursor:pointer}.controls{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.primary{background:var(--green);color:#062414;flex:1}.secondary{background:#263950;color:white}.remove{background:transparent;color:#ff9e9e;padding:8px}.status{color:#9debb9;font-size:13px;min-height:22px;margin-top:13px}.note{color:var(--muted);font-size:12px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.feature{border:1px solid var(--line);border-radius:14px;padding:13px;background:#101c2d;font-size:13px}.feature span{display:block;color:var(--muted);font-size:11px}footer{text-align:center;color:#8294a9;font-size:12px;margin-top:24px}@media(max-width:600px){.features{grid-template-columns:1fr}.controls button{width:100%}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">↗</div>HammyClean HD</div><div class="pill">MEDIA SHARING</div></header>
+<section class="hero"><div class="eyebrow">SIMPLE • FAST • ORIGINAL</div><h1>Bagikan media.<br><span>Tetap jernih.</span></h1><p>Pilih foto atau video dari galeri, lalu bagikan melalui menu berbagi perangkat. File sumber tidak diubah atau dikompres oleh website.</p></section>
+<main class="card">
+<label class="drop" id="drop" for="picker"><div class="symbol">▧</div><strong>Pilih foto atau video</strong><small>Ketuk untuk membuka galeri atau seret file ke sini</small><small>Foto dan video yang didukung perangkat</small></label>
+<input id="picker" type="file" accept="image/*,video/*" multiple>
+<div class="files" id="files"></div>
+<div class="controls"><button class="primary" id="share" disabled>Bagikan file asli</button><button class="secondary" id="clear" disabled>Hapus pilihan</button></div>
+<div class="status" id="status" role="status"></div>
+<p class="note">Website ini tidak meningkatkan resolusi media. Untuk menghindari kompresi WhatsApp, pilih pengiriman sebagai Dokumen/File jika pilihan tersebut tersedia. Batas dan dukungan berbagi mengikuti perangkat, browser, serta WhatsApp.</p>
+</main>
+<section class="features"><div class="feature">✓ File tidak diubah<span>Tidak resize atau encode ulang.</span></div><div class="feature">✓ Preview file<span>Lihat nama, format, dan ukuran.</span></div><div class="feature">✓ Privasi<span>Pemilihan file dilakukan di perangkat.</span></div></section>
+<footer>© <span id="year"></span> HammyClean HD</footer></div>
+<script>
+const picker=document.getElementById('picker'),drop=document.getElementById('drop'),list=document.getElementById('files'),share=document.getElementById('share'),clear=document.getElementById('clear'),status=document.getElementById('status');let chosen=[];
+document.getElementById('year').textContent=new Date().getFullYear();
+const size=n=>{if(!n)return'0 B';let u=['B','KB','MB','GB'],i=0;while(n>=1024&&i<3){n/=1024;i++}return n.toFixed(i?1:0)+' '+u[i]};
+const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function add(fs){for(const f of fs)if(!chosen.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))chosen.push(f);render()}
+function render(){list.innerHTML='';chosen.forEach((f,i)=>{let row=document.createElement('div');row.className='file';let img=f.type.startsWith('image/');let thumb=img?`<img class="thumb" src="${URL.createObjectURL(f)}" alt="">`:'<div class="thumb" style="display:grid;place-items:center;font-size:24px">▶</div>';row.innerHTML=`${thumb}<div class="fileinfo"><div class="filename">${safe(f.name)}</div><div class="meta">${safe(f.type||'File')} · ${size(f.size)}</div></div><button class="remove">Hapus</button>`;row.querySelector('button').onclick=()=>{chosen.splice(i,1);render()};list.append(row)});share.disabled=clear.disabled=!chosen.length;status.textContent=chosen.length?`${chosen.length} file dipilih · Total ${size(chosen.reduce((a,f)=>a+f.size,0))}`:''}
+picker.onchange=e=>{add(e.target.files);picker.value=''};clear.onclick=()=>{chosen=[];render()};
+share.onclick=async()=>{if(!chosen.length)return;try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:chosen})){await navigator.share({files:chosen,title:'Media dari HammyClean HD'});status.textContent='Menu berbagi dibuka. Pilih WhatsApp jika tersedia.'}else{status.textContent='Browser tidak mendukung berbagi file langsung. File akan diunduh; lampirkan ke WhatsApp sebagai Dokumen/File.';chosen.forEach(f=>{let a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)})}}catch(e){if(e.name!=='AbortError')status.textContent='Gagal membuka menu berbagi. Coba unduh file dan lampirkan sebagai Dokumen/File.'}};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor='#20c66b'}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor=''}));drop.addEventListener('drop',e=>add(e.dataTransfer.files));
+</script></body></html>
