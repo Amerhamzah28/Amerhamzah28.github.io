@@ -2,19 +2,26 @@
 
 Share Original. Stay Crystal Clear.
 
-Keep your memories clear and beautiful! ✨
+Welcome to HammyClean HD — a simple and free web tool designed to help you share photos and videos through WhatsApp while preserving their original quality.
 
-HammyClean HD is a simple, free, and easy-to-use web tool designed to help you share photos and videos through WhatsApp as files, helping maintain their original quality.
+✨ Features
 
-🚀 Features
-
-- 📷 Select photos directly from your device
+- 📷 Select photos from your device
 - 🎥 Select videos from your gallery
-- 💎 Help preserve original media quality
-- 💬 Easy sharing to WhatsApp
-- 📱 Mobile-friendly experience
+- 💎 Share media as files to help avoid WhatsApp compression
+- 📱 Mobile-friendly interface
 - 🆓 Free to use
 
-No more unnecessary quality loss. Share your memories in their best form!
+🌐 Try HammyClean HD
+
+Website: https://amerhamzah28.github.io/
+
+🎯 Our Mission
+
+To make sharing photos and videos easier while keeping your memories as clear as possible.
+
+---
 
 Made with ❤️ by Amerhamzah28.
+
+HammyClean HD — Share Original. Stay Crystal Clear.
